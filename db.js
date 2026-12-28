@@ -23,17 +23,17 @@ function pushSchema() {
 
 async function startDatabase() {
   if (process.env.DATABASE_URL) {
-    // Mode hosted — sinkronkan schema ke database remote
-    console.log("Mode hosted Postgres:", process.env.DATABASE_URL.split("@")[1] || "(env)");
-    pushSchema();
+    // Mode hosted (Vercel) — schema sudah di-push saat build (vercel-build).
+    // Di runtime tidak ada execSync CLI; cukup connect via DATABASE_URL.
+    console.log("Mode hosted Postgres:", process.env.DATABASE_URL.split("@")[1]?.split("/")[0] || "(env)");
     return;
   }
 
   // Mode lokal — embedded Postgres.
-  // require() memakai variabel agar Vercel file-tracing tidak membundel
+  // import() dinamis via variabel agar Vercel file-tracing tidak membundel
   // binary Postgres (~100MB) ke dalam serverless function.
   const mod = "embedded-postgres";
-  const EmbeddedPostgres = require(mod).default;
+  const EmbeddedPostgres = (await import(mod)).default;
 
   const dataDir = path.join(__dirname, "data", "pgdata");
   pg = new EmbeddedPostgres({

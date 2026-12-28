@@ -343,12 +343,12 @@ const ready = (async () => {
   console.log("Menyiapkan database...");
   await startDatabase();
   prisma = new PrismaClient();
-  const { execSync } = require("child_process");
-  execSync(`"${process.execPath}" prisma/seed.js`, {
-    cwd: __dirname,
-    env: process.env,
-    stdio: "inherit",
-  });
+  try {
+    const { runSeed } = require("./prisma/seed");
+    await runSeed(prisma);
+  } catch (e) {
+    console.warn("Seed dilewati:", e.message);
+  }
   console.log("Database siap.");
 })();
 
@@ -361,4 +361,9 @@ if (require.main === module) {
   process.on("SIGTERM", async () => { await stopDatabase(); process.exit(0); });
 }
 
-module.exports = { app, ready };
+// Vercel Express-detection menuntut default export berupa function/server —
+// handler ini sekaligus menunggu DB siap sebelum meneruskan request.
+module.exports = async (req, res) => {
+  await ready;
+  app(req, res);
+};

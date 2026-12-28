@@ -1,8 +1,8 @@
 // Seed data dummy — mencakup seluruh siklus workflow QA
+// Bisa jalan standalone (node prisma/seed.js) atau dipanggil in-process dari server
 const { PrismaClient } = require("@prisma/client");
-const prisma = new PrismaClient();
 
-async function main() {
+async function runSeed(prisma) {
   const existing = await prisma.project.count();
   if (existing > 0) {
     console.log("Data sudah ada, seed dilewati.");
@@ -182,6 +182,11 @@ async function main() {
   console.log("Seed selesai: 2 project, 3 cycle, 9 requirement, 12 test case, 2 test set, 12 eksekusi, 7 defect.");
 }
 
-main()
-  .catch(e => { console.error(e); process.exit(1); })
-  .finally(() => prisma.$disconnect());
+module.exports = { runSeed };
+
+if (require.main === module) {
+  const prisma = new PrismaClient();
+  runSeed(prisma)
+    .catch(e => { console.error(e); process.exit(1); })
+    .finally(() => prisma.$disconnect());
+}

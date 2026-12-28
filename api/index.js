@@ -1,7 +1,2 @@
-// Entry serverless untuk Vercel — meneruskan semua request ke Express app
-const { app, ready } = require("../server");
-
-module.exports = async (req, res) => {
-  await ready;
-  app(req, res);
-};
+// Entry serverless untuk Vercel — meneruskan handler default dari server.js
+module.exports = require("../server");
