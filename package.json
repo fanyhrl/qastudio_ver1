@@ -1,0 +1,31 @@
+{
+    "name": "portofolio_qastudio",
+    "version": "1.0.0",
+    "description": "",
+    "main": "server.js",
+    "scripts": {
+        "start": "node server.js",
+        "seed": "node prisma/seed.js",
+        "postinstall": "prisma generate"
+    },
+    "keywords": [],
+    "author": "",
+    "license": "ISC",
+    "type": "commonjs",
+    "dependencies": {
+        "@prisma/client": "^6.19.3",
+        "embedded-postgres": "^19.0.0-beta.20",
+        "express": "^4.22.3",
+        "prisma": "^6.19.3"
+    },
+    "allowScripts": {
+        "@embedded-postgres/windows-x64@19.0.0-beta.20": true,
+        "esbuild@0.28.2": true,
+        "@prisma/client@6.19.3": true,
+        "prisma@6.19.3": true,
+        "@prisma/engines@6.19.3": true
+    },
+    "devDependencies": {
+        "vercel": "^69.10.0"
+    }
+}
